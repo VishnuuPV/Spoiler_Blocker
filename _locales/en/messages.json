@@ -1,0 +1,10 @@
+{
+  "extensionName": {
+    "message": "Spoiler Blocker",
+    "description": "Name of the extension"
+  },
+  "extensionDescription": {
+    "message": "Blur spoilers on YouTube, Reddit, and X based on your personal keyword list. One click to reveal.",
+    "description": "Description of the extension"
+  }
+}

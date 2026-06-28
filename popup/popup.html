@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spoiler Blocker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="sb-popup" role="main">
+    <header class="sb-header">
+      <div class="sb-logo-badge">
+        <img src="../icons/icon32.png" alt="Spoiler Blocker logo" class="sb-logo" />
+      </div>
+      <h1 class="sb-title">Spoiler&nbsp;Blocker</h1>
+      <label class="sb-toggle" aria-label="Enable or disable Spoiler Blocker">
+        <input type="checkbox" id="globalToggle" />
+        <span class="sb-slider"></span>
+      </label>
+    </header>
+
+    <div class="sb-platforms" aria-label="Active on these platforms">
+      <span class="sb-badge">YouTube</span>
+      <span class="sb-badge">Reddit</span>
+      <span class="sb-badge">X / Twitter</span>
+    </div>
+
+    <section class="sb-section" aria-labelledby="add-label">
+      <label class="sb-section-label" id="add-label" for="keywordInput">Block spoilers for</label>
+      <div class="sb-input-row">
+        <input
+          type="text"
+          id="keywordInput"
+          class="sb-input"
+          placeholder='e.g. "Game of Thrones"'
+          maxlength="100"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Enter a show, movie, or team name to block"
+        />
+        <button id="addBtn" class="sb-btn sb-btn-primary" type="button" aria-label="Add keyword">
+          Add
+        </button>
+      </div>
+      <p class="sb-hint" id="inputHint" aria-live="polite"></p>
+    </section>
+
+    <section class="sb-section" aria-labelledby="list-label">
+      <div class="sb-section-header">
+        <span class="sb-section-label" id="list-label">Your keywords</span>
+        <div class="sb-section-header-right">
+          <span id="keywordCount" class="sb-count" aria-live="polite">0</span>
+          <button id="clearAllBtn" class="sb-btn sb-btn-ghost" type="button" aria-label="Remove all keywords">
+            Clear all
+          </button>
+        </div>
+      </div>
+      <ul class="sb-keyword-list" id="keywordList" role="list" aria-label="Keyword list">
+      </ul>
+      <p class="sb-empty" id="emptyState" aria-live="polite">
+        No spoilers blocked yet — add a show, movie, or team above!
+      </p>
+    </section>
+
+    <section class="sb-section sb-settings" aria-labelledby="settings-label">
+      <span class="sb-section-label" id="settings-label">Settings</span>
+      <div class="sb-setting-row">
+        <label class="sb-setting-label" for="blurStrength">Blur intensity</label>
+        <select id="blurStrength" class="sb-select" aria-label="Blur strength">
+          <option value="4">Light</option>
+          <option value="8" selected>Medium</option>
+          <option value="12">Heavy</option>
+        </select>
+      </div>
+      <div class="sb-setting-row">
+        <label class="sb-setting-label" for="revealOnHover">Reveal on hover</label>
+        <label class="sb-toggle sb-toggle-sm" aria-label="Reveal on hover">
+          <input type="checkbox" id="revealOnHover" />
+          <span class="sb-slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <footer class="sb-footer">
+      <span>🎟️ Admit one · No data collected · Works offline</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
